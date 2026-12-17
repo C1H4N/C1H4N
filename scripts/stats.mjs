@@ -9,9 +9,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
 const LOGIN = process.env.GH_LOGIN || "C1H4N";
-const TOKEN = process.env.STATS_TOKEN || process.env.GITHUB_TOKEN;
+let TOKEN = process.env.STATS_TOKEN || process.env.GITHUB_TOKEN;
 // Only a STATS_TOKEN can see private repositories; without one, ask for public ones only.
-const PRIVACY = process.env.STATS_TOKEN ? null : "PUBLIC";
+let PRIVACY = process.env.STATS_TOKEN ? null : "PUBLIC";
 
 // Repositories left out of the language breakdown (archived ones are skipped too).
 const EXCLUDE_REPOS = new Set(["readmestats"]);
@@ -225,6 +225,17 @@ function render(theme, s) {
     ${legend}
 </svg>
 `;
+}
+
+// If STATS_TOKEN has expired or been revoked, fall back to public data instead of failing.
+if (process.env.STATS_TOKEN && process.env.GITHUB_TOKEN) {
+  try {
+    await gql("query { viewer { login } }");
+  } catch (err) {
+    console.warn(`STATS_TOKEN rejected, using public data only. ${err.message}`);
+    TOKEN = process.env.GITHUB_TOKEN;
+    PRIVACY = "PUBLIC";
+  }
 }
 
 const cal = (await gql(CALENDAR, { login: LOGIN })).user.contributionsCollection.contributionCalendar;
