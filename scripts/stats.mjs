@@ -55,8 +55,9 @@ const CALENDAR = `query($login: String!) {
   }
 }`;
 
-const REPOS = `query($login: String!, $after: String, $privacy: RepositoryPrivacy) {
-  user(login: $login) {
+// OWNER is "user(login: ...)" or "viewer"; viewer is used when the token is the owner's own.
+const reposQuery = (owner) => `query($after: String, $privacy: RepositoryPrivacy${owner === "viewer" ? "" : ", $login: String!"}) {
+  ${owner === "viewer" ? "viewer" : "user(login: $login)"} {
     repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, privacy: $privacy) {
       pageInfo { hasNextPage endCursor }
       nodes {
@@ -93,10 +94,16 @@ async function languages() {
   const totals = new Map();
   let includesPrivate = false;
   let after = null;
+  let seenPublic = 0;
+  let seenPrivate = 0;
+  const query = reposQuery(OWNER);
   do {
-    const data = await gql(REPOS, { login: LOGIN, after, privacy: PRIVACY });
-    const page = data.user.repositories;
+    const vars = OWNER === "viewer" ? { after, privacy: PRIVACY } : { login: LOGIN, after, privacy: PRIVACY };
+    const data = await gql(query, vars);
+    const page = (OWNER === "viewer" ? data.viewer : data.user).repositories;
     for (const repo of page.nodes) {
+      if (repo.isPrivate) seenPrivate++;
+      else seenPublic++;
       if (EXCLUDE_REPOS.has(repo.name) || repo.isArchived) continue;
       if (repo.isPrivate) includesPrivate = true;
       for (const { size, node } of repo.languages.edges) {
@@ -108,6 +115,8 @@ async function languages() {
     }
     after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   } while (after);
+  // Counts only: run logs of a public repository are public, so no private repository names.
+  console.log(`repositories via ${OWNER}: ${seenPublic} public, ${seenPrivate} private`);
 
   const sorted = [...totals.entries()]
     .map(([name, v]) => ({ name, size: v.size, color: v.color || "#8b949e" }))
@@ -228,10 +237,14 @@ function render(theme, s) {
 }
 
 // If STATS_TOKEN has expired or been revoked, fall back to public data instead of failing.
-if (process.env.STATS_TOKEN && process.env.GITHUB_TOKEN) {
+let OWNER = "user";
+if (process.env.STATS_TOKEN) {
   try {
-    await gql("query { viewer { login } }");
+    const { viewer } = await gql("query { viewer { login } }");
+    if (viewer.login.toLowerCase() === LOGIN.toLowerCase()) OWNER = "viewer";
+    console.log(`STATS_TOKEN accepted (owner token: ${OWNER === "viewer"})`);
   } catch (err) {
+    if (!process.env.GITHUB_TOKEN) throw err;
     console.warn(`STATS_TOKEN rejected, using public data only. ${err.message}`);
     TOKEN = process.env.GITHUB_TOKEN;
     PRIVACY = "PUBLIC";
