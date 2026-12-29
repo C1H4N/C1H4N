@@ -13,7 +13,7 @@
   <rect x="0.5" y="0.5" width="839" height="285" rx="6" fill="none" stroke="#d1d9e0"/>
 
   <text x="28" y="44" class="head">Last 12 months</text>
-  <text x="812" y="44" class="meta" text-anchor="end">Updated 28 Dec 2026</text>
+  <text x="812" y="44" class="meta" text-anchor="end">Updated 29 Dec 2026</text>
     <text x="28" y="98" class="num">1,125</text>
     <text x="28" y="122" class="label">contributions</text>
     <text x="224" y="98" class="num">131</text>
