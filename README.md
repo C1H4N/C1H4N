@@ -15,6 +15,10 @@ The systems behind the official Turkish PUBG Mobile community: a tournament plat
 Exam data and university preference platform for YKS, LGS, KPSS and DGS. A Python pipeline cross-checks YÖK Atlas against ÖSYM's official score tables, so mismatched figures are never published.\
 `Next.js` `TypeScript` `Python` `Playwright`
 
+**[KTÜ Araklı alumni platform](https://araklimezun.ktu.edu.tr)**\
+Connects graduates, students and academics of KTÜ's Araklı vocational school: searchable alumni network with a map of Türkiye, job and internship listings, private messaging, and admin-approved membership.\
+`Next.js` `TypeScript` `PostgreSQL` `Prisma` `Docker`
+
 **[KTÜ Guest House reservations](https://konukevi.ktu.edu.tr)**\
 Reservation system for the university's student guest house: admin panel, a background job that expires stale bookings, BCrypt password hashing and per-IP rate limiting.\
 `ASP.NET Core` `C#` `SQL Server` `Dapper`
