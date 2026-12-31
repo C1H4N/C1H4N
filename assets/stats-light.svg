@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="286" viewBox="0 0 840 286" role="img" aria-labelledby="title desc">
   <title id="title">GitHub activity for C1H4N</title>
-  <desc id="desc">1173 contributions and 133 active days in the last year; current streak 2 days, longest 20 days. Languages (all repositories): TypeScript 52.5%, PHP 28.6%, Python 6.9%, JavaScript 6.8%, C# 2.2%, Rust 2.0%, Vue 0.8%, Other 0.3%.</desc>
+  <desc id="desc">1198 contributions and 134 active days in the last year; current streak 3 days, longest 20 days. Languages (all repositories): TypeScript 53.2%, PHP 27.9%, JavaScript 7.0%, Python 6.8%, C# 2.2%, Rust 1.9%, Vue 0.7%, Other 0.3%.</desc>
   <style>
     .head { font: 600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #59636e; letter-spacing: .08em; text-transform: uppercase; }
     .meta { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: #59636e; }
@@ -13,12 +13,12 @@
   <rect x="0.5" y="0.5" width="839" height="285" rx="6" fill="none" stroke="#d1d9e0"/>
 
   <text x="28" y="44" class="head">Last 12 months</text>
-  <text x="812" y="44" class="meta" text-anchor="end">Updated 30 Dec 2026</text>
-    <text x="28" y="98" class="num">1,173</text>
+  <text x="812" y="44" class="meta" text-anchor="end">Updated 31 Dec 2026</text>
+    <text x="28" y="98" class="num">1,198</text>
     <text x="28" y="122" class="label">contributions</text>
-    <text x="224" y="98" class="num">133</text>
+    <text x="224" y="98" class="num">134</text>
     <text x="224" y="122" class="label">active days</text>
-    <text x="420" y="98" class="num">2<tspan class="unit" dx="6">days</tspan></text>
+    <text x="420" y="98" class="num">3<tspan class="unit" dx="6">days</tspan></text>
     <text x="420" y="122" class="label">current streak</text>
     <text x="616" y="98" class="num">20<tspan class="unit" dx="6">days</tspan></text>
     <text x="616" y="122" class="label">longest streak</text>
@@ -28,28 +28,28 @@
   <text x="812" y="172" class="meta" text-anchor="end">by code size, all repositories</text>
   <clipPath id="bar"><rect x="28" y="186" width="784" height="8" rx="4"/></clipPath>
   <rect x="28" y="186" width="784" height="8" rx="4" fill="#eff2f5"/>
-  <g clip-path="url(#bar)"><rect x="28.00" y="186" width="404.22" height="8" fill="#3178c6"/><rect x="434.22" y="186" width="220.20" height="8" fill="#4F5D95"/><rect x="656.42" y="186" width="53.25" height="8" fill="#3572A5"/><rect x="711.66" y="186" width="52.08" height="8" fill="#f1e05a"/><rect x="765.75" y="186" width="17.12" height="8" fill="#7355dd"/><rect x="784.87" y="186" width="15.27" height="8" fill="#dea584"/><rect x="802.14" y="186" width="5.84" height="8" fill="#41b883"/><rect x="809.98" y="186" width="2.02" height="8" fill="#8b949e"/></g>
+  <g clip-path="url(#bar)"><rect x="28.00" y="186" width="409.62" height="8" fill="#3178c6"/><rect x="439.62" y="186" width="215.17" height="8" fill="#4F5D95"/><rect x="656.79" y="186" width="53.85" height="8" fill="#f1e05a"/><rect x="712.64" y="186" width="52.03" height="8" fill="#3572A5"/><rect x="766.67" y="186" width="16.73" height="8" fill="#7355dd"/><rect x="785.39" y="186" width="14.92" height="8" fill="#dea584"/><rect x="802.32" y="186" width="5.71" height="8" fill="#41b883"/><rect x="810.03" y="186" width="2.00" height="8" fill="#8b949e"/></g>
     <circle cx="33" cy="223.5" r="5" fill="#3178c6"/>
     <text x="46" y="228" class="lang">TypeScript</text>
-    <text x="204" y="228" class="pct" text-anchor="end">52.5%</text>
+    <text x="204" y="228" class="pct" text-anchor="end">53.2%</text>
     <circle cx="229" cy="223.5" r="5" fill="#4F5D95"/>
     <text x="242" y="228" class="lang">PHP</text>
-    <text x="400" y="228" class="pct" text-anchor="end">28.6%</text>
-    <circle cx="425" cy="223.5" r="5" fill="#3572A5"/>
-    <text x="438" y="228" class="lang">Python</text>
-    <text x="596" y="228" class="pct" text-anchor="end">6.9%</text>
-    <circle cx="621" cy="223.5" r="5" fill="#f1e05a"/>
-    <text x="634" y="228" class="lang">JavaScript</text>
+    <text x="400" y="228" class="pct" text-anchor="end">27.9%</text>
+    <circle cx="425" cy="223.5" r="5" fill="#f1e05a"/>
+    <text x="438" y="228" class="lang">JavaScript</text>
+    <text x="596" y="228" class="pct" text-anchor="end">7.0%</text>
+    <circle cx="621" cy="223.5" r="5" fill="#3572A5"/>
+    <text x="634" y="228" class="lang">Python</text>
     <text x="792" y="228" class="pct" text-anchor="end">6.8%</text>
     <circle cx="33" cy="251.5" r="5" fill="#7355dd"/>
     <text x="46" y="256" class="lang">C#</text>
     <text x="204" y="256" class="pct" text-anchor="end">2.2%</text>
     <circle cx="229" cy="251.5" r="5" fill="#dea584"/>
     <text x="242" y="256" class="lang">Rust</text>
-    <text x="400" y="256" class="pct" text-anchor="end">2.0%</text>
+    <text x="400" y="256" class="pct" text-anchor="end">1.9%</text>
     <circle cx="425" cy="251.5" r="5" fill="#41b883"/>
     <text x="438" y="256" class="lang">Vue</text>
-    <text x="596" y="256" class="pct" text-anchor="end">0.8%</text>
+    <text x="596" y="256" class="pct" text-anchor="end">0.7%</text>
     <circle cx="621" cy="251.5" r="5" fill="#8b949e"/>
     <text x="634" y="256" class="lang">Other</text>
     <text x="792" y="256" class="pct" text-anchor="end">0.3%</text>
